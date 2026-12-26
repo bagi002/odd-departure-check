@@ -59,4 +59,4 @@ completes requirement IDs while you type.
 ## Licence of the map data
 
 The lanelet data in `docs/requirements/inputs` comes from the Nishi-Shinjuku Autoware map,
-licensed CC BY-NC 4.0, and is used for coursework only.
+licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), and is used for coursework only.

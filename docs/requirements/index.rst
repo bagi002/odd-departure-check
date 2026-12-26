@@ -27,6 +27,29 @@ From views to requirements
 The rules are in :doc:`/docs/process/writing_requirements`, and the ``/write-requirements``
 skill follows them.
 
+Where each part of D1 is
+------------------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Required content
+     - Page
+   * - Purpose and scope
+     - This page
+   * - Context and assumptions
+     - :doc:`/docs/03_context_and_scope`, :doc:`assumptions_and_open_questions`
+   * - Definitions and abbreviations
+     - :doc:`/docs/12_glossary`
+   * - Requirements with source and justification
+     - The pages of the seven categories, from :doc:`functional` to :doc:`reproducibility`
+   * - Baselines and metrics
+     - :doc:`baselines_and_metrics`
+   * - Literature review, research question and hypothesis
+     - :doc:`research`
+   * - Open questions and risks
+     - :doc:`assumptions_and_open_questions`, :doc:`/docs/11_risks_and_technical_debt`
+
 Overview
 --------
 

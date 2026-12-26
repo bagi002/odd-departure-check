@@ -27,6 +27,9 @@ requirements.
    make docs     # build/docs/html/index.html
    ```
 
+   The tools need Python 3.11 or newer. Ubuntu 22.04 has 3.10, so install a second one there:
+   `sudo apt install python3.11-venv`, then `make setup PYTHON=python3.11`.
+
 `make` lists all commands. `make check` runs what the pull request pipeline runs. Docker is
 needed once `src/` contains ROS 2 packages.
 

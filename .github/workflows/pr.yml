@@ -21,7 +21,7 @@ jobs:
           BASE: ${{ github.base_ref }}
         run: |
           if [ "$BASE" != dev ]; then
-            echo "::error::This pull request targets '$BASE'. Change the base branch to 'dev'."
+            echo "::error::This pull request targets '$BASE'. Change the base branch to 'dev', then close and reopen the pull request."
             exit 1
           fi
 

@@ -86,6 +86,8 @@ is generated:
 - Do not approve on behalf of the team: new requirements and architecture start as `draft`.
 - Work on a branch from `dev`. Never push to `dev` or `main`, and never start a release unless
   asked.
+- Delete a local branch once its pull request is merged, and check the merge with `gh pr view`
+  first. Never delete a branch that is not merged without asking.
 - When a change makes a document untrue, fix the document in the same change.
 
 ## Commands

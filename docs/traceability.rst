@@ -66,3 +66,4 @@ Map
 .. needflow::
    :types: req, arch, tc
    :link_types: refines, satisfies, verifies
+   :filter_warning: Appears with the first requirement.

@@ -2,7 +2,8 @@ Tests
 =====
 
 Every requirement and every architecture element has its own test case, and every test case
-points to at least one of them. Together these pages are deliverable D4.
+points to at least one of them. Together with the
+:doc:`experiment_protocol` and the :doc:`test_report`, these pages are deliverable D4.
 
 .. list-table::
    :header-rows: 1
@@ -31,6 +32,7 @@ points to at least one of them. Together these pages are deliverable D4.
    integration
    qa
    experiment_protocol
+   test_report
 
 How a test case looks
 ---------------------

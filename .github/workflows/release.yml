@@ -1,0 +1,90 @@
+# The only way from dev to main. Start it by hand on the dev branch:
+#   gh workflow run release.yml --ref dev -f bump=patch
+#
+# All stages, then: dev -> main with a new version, tag, GitHub release,
+# main -> dev, and the documentation of main.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Which part of the version goes up
+        type: choice
+        options: [patch, minor, major]
+        default: patch
+      dry_run:
+        description: Do everything except pushing and publishing
+        type: boolean
+        default: false
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    name: Started on dev
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          REF: ${{ github.ref_name }}
+        run: |
+          if [ "$REF" != dev ]; then
+            echo "::error::Releases start from dev, not from '$REF'."
+            exit 1
+          fi
+
+  gate:
+    name: Gate
+    needs: source
+    uses: ./.github/workflows/quality-gate.yml
+    with:
+      ref: ${{ github.sha }}
+
+  release:
+    name: Version, tag and merge
+    needs: gate
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+    steps:
+      # The deploy key is the one identity that may push to the protected branches.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          ssh-key: ${{ secrets.RELEASE_DEPLOY_KEY }}
+      - name: Merge, tag and push
+        id: release
+        env:
+          BUMP: ${{ inputs.bump }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          infrastructure/ci/release.sh "$BUMP" "$DRY_RUN"
+      - name: Create the GitHub release
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag }}
+        run: gh release create "$TAG" --verify-tag --generate-notes --title "$TAG"
+
+  publish:
+    name: Publish main
+    needs: release
+    if: ${{ !inputs.dry_run }}
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/publish-docs.yml
+    with:
+      ref: ${{ needs.release.outputs.tag }}
+      channel: main

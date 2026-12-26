@@ -1,0 +1,21 @@
+name: Set up tools
+description: Python with the project tools, and Graphviz for the documentation
+
+inputs:
+  graphviz:
+    description: Install Graphviz ("true" where the documentation is built)
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v7
+      with:
+        python-version: "3.12"
+        cache: pip
+        cache-dependency-path: infrastructure/requirements.txt
+    - shell: bash
+      run: pip install --quiet -r infrastructure/requirements.txt
+    - if: inputs.graphviz == 'true'
+      shell: bash
+      run: sudo apt-get update -qq && sudo apt-get install -y -qq graphviz >/dev/null

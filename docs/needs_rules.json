@@ -1,0 +1,17 @@
+{
+  "schemas": [
+    {
+      "id": "number-needs-justification",
+      "severity": "violation",
+      "message": "The acceptance criterion contains a number, so the requirement needs a :justification: that says where the number comes from.",
+      "select": {
+        "properties": {
+          "type": { "const": "req" },
+          "acceptance": { "pattern": "[0-9]" }
+        },
+        "required": ["acceptance"]
+      },
+      "validate": { "local": { "required": ["justification"] } }
+    }
+  ]
+}

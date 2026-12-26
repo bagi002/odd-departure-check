@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+# Provided inputs are checked by checksum: never convert them.
+docs/requirements/inputs/* -text

@@ -1,0 +1,189 @@
+/* Look of the documentation. Colours follow the need type; see AGENTS.md for the types. */
+
+:root {
+  --odd-req: #257de0;
+  --odd-arch: #6a4ce2;
+  --odd-tc: #008a17;
+  --odd-uc: #00836a;
+  --odd-adr: #c2570c;
+  --odd-brief: #6b7280;
+}
+body[data-theme="dark"] {
+  --odd-req: #84b9f3;
+  --odd-arch: #b3a6f5;
+  --odd-tc: #53c556;
+  --odd-uc: #3fcbb0;
+  --odd-adr: #f29a68;
+  --odd-brief: #9ca3af;
+}
+@media (prefers-color-scheme: dark) {
+  body:not([data-theme="light"]) {
+    --odd-req: #84b9f3;
+    --odd-arch: #b3a6f5;
+    --odd-tc: #53c556;
+    --odd-uc: #3fcbb0;
+    --odd-adr: #f29a68;
+    --odd-brief: #9ca3af;
+  }
+}
+
+/* --- Page --- */
+.sidebar-brand {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+}
+.sidebar-logo-container {
+  flex: 0 0 44px;
+}
+.sidebar-logo {
+  width: 44px;
+}
+.sidebar-brand-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+article table.docutils:not(.need) {
+  font-size: 0.875rem;
+}
+article table.docutils:not(.need) th {
+  text-align: left;
+}
+article table.docutils:not(.need) td a[href*="#"] {
+  white-space: nowrap;
+}
+
+/* --- Need cards: title, statement, then details ---
+   "table.need.need.need" repeats the selector Sphinx-Needs uses, so these rules win. */
+.need_container {
+  margin: 1.25rem 0;
+}
+article table.need.need.need {
+  --accent: var(--odd-brief);
+  display: block;
+  margin: 0;
+  border: 1px solid var(--color-background-border);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  background: var(--color-background-primary);
+  box-shadow: none;
+  overflow: hidden;
+}
+article table.need.need.need.needs_type_req { --accent: var(--odd-req); }
+article table.need.need.need.needs_type_arch { --accent: var(--odd-arch); }
+article table.need.need.need.needs_type_tc { --accent: var(--odd-tc); }
+article table.need.need.need.needs_type_uc { --accent: var(--odd-uc); }
+article table.need.need.need.needs_type_adr { --accent: var(--odd-adr); }
+
+article table.need.need.need > tbody {
+  display: flex;
+  flex-direction: column;
+}
+article table.need.need.need > tbody > tr.need {
+  display: block;
+  /* Furo styles any ".content" as the page column */
+  width: auto;
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+article table.need.need.need > tbody > tr.need > td:not([rowspan]) {
+  display: block;
+  width: auto;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+article table.need.need.need > tbody > tr.head { order: 1; }
+article table.need.need.need > tbody > tr.content { order: 2; }
+article table.need.need.need > tbody > tr.meta { order: 3; }
+
+article table.need.need.need > tbody > tr.need.head > td:not([rowspan]) {
+  padding: 0.7rem 1rem 0;
+}
+.need .needs_head .needs_type_name {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+/* Hides the ": " after the type name */
+.need .needs_head > .line > span:first-child {
+  display: block;
+  font-size: 0;
+}
+.need .needs_head strong {
+  font-size: 1.02rem;
+}
+.need .needs_head .needs-id a {
+  margin-left: 0.4rem;
+  font-family: var(--font-stack--monospace);
+  font-size: 0.8rem;
+  color: var(--color-foreground-secondary);
+}
+.need .needs_head .needs-id a:hover {
+  color: var(--accent);
+}
+.need .needs_collapse svg {
+  width: 18px;
+  height: 18px;
+  color: var(--color-foreground-muted);
+}
+
+article table.need.need.need > tbody > tr.need.content > td:not([rowspan]) {
+  padding: 0.35rem 1rem 0.8rem;
+}
+.need tr.content > td > p { margin-left: 0; margin-right: 0; padding: 0; }
+.need tr.content > td > :first-child { margin-top: 0; }
+.need tr.content > td > :last-child { margin-bottom: 0; }
+.need tr.content > td > .line-block { margin-left: 0; padding-left: 0; }
+
+article table.need.need.need > tbody > tr.need.meta > td:not([rowspan]) {
+  padding: 0.6rem 1rem 0.7rem;
+  border-top: 1px solid var(--color-background-border);
+  background: var(--color-background-secondary);
+}
+.need .needs_meta .line:not(:has(.line)) {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+  padding: 0.1rem 0;
+  color: var(--color-foreground-secondary);
+}
+.need .needs_meta .line:not(:has(.line)) > span:has(> .needs_label) {
+  display: contents;
+}
+.need .needs_meta .needs_data {
+  color: var(--color-foreground-primary);
+}
+/* No fields and no links: nothing to unfold */
+article table.need.need.need > tbody > tr.need.meta:not(:has(.needs_data, a)),
+article table.need.need.need:not(:has(.needs_meta :is(.needs_data, a))) .needs_collapse {
+  display: none;
+}
+article table.need.need.need:target {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* --- Diagrams keep a light sheet in dark mode, their text is dark --- */
+.graphviz,
+.needflow,
+p.graphviz {
+  text-align: center;
+}
+.graphviz object,
+.needflow object,
+.graphviz img {
+  max-width: 100%;
+  padding: 0.75rem;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+@media (max-width: 40em) {
+  .need .needs_meta .line:not(:has(.line)) {
+    grid-template-columns: 1fr;
+  }
+}

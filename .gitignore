@@ -1,0 +1,21 @@
+# Everything generated goes to build/
+/build/
+/.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# ROS 2 workspace output
+/install/
+/log/
+
+# Recordings and maps are linked from the docs, never committed
+*.db3
+*.mcap
+*.bag
+*.pcd
+*.osm
+
+# Personal settings
+.claude/settings.local.json
+.env

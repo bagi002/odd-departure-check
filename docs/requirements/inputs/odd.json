@@ -1,0 +1,344 @@
+{
+ "odd_description": {
+  "metadata": {
+   "name": "Nishi-Shinjuku urban block ODD (course example)",
+   "version": "0.1-draft",
+   "format_note": "Structured in the spirit of ASAM OpenODD: taxonomy-based attributes, measurable metrics with units, and explicit inclusion/exclusion rules. It has not been validated against the official ASAM OpenODD schema.",
+   "system_under_description": "Autoware-based automated driving system, passenger-car class, no remote operator",
+   "map_reference": "nishishinjuku_autoware_map (lanelet2_map.osm, map_version 180), map frame = MGRS grid 54SUE"
+  },
+  "combination_rule": "The system is inside the ODD if and only if ALL hard limitations (H-*) and ALL dynamic conditions (E-*, T-*, S-*) are satisfied. A single violated condition means the system is outside the ODD.",
+  "monitoring_zones": {
+   "pedestrian_zone": {
+    "shape": "circle",
+    "radius_m": 30,
+    "centre": "ego reference point (rear axle centre)"
+   },
+   "traffic_zone": {
+    "shape": "circle",
+    "radius_m": 50,
+    "centre": "ego reference point (rear axle centre)"
+   },
+   "route_zone": {
+    "shape": "corridor",
+    "length_m": 100,
+    "width_m": 6,
+    "along": "planned route ahead of ego"
+   }
+  },
+  "hard_limitations": {
+   "description": "Static conditions defined by the map. They do not change during operation.",
+   "attributes": [
+    {
+     "id": "H-01",
+     "attribute": "geofence",
+     "taxonomy": "scenery/zones/geo_fenced_area",
+     "include": {
+      "polygon_local_xy_m": [
+       [
+        81490,
+        50170
+       ],
+       [
+        81990,
+        50170
+       ],
+       [
+        81990,
+        50490
+       ],
+       [
+        81490,
+        50490
+       ]
+      ],
+      "polygon_lat_lon": [
+       [
+        35.6883221,
+        139.6902579
+       ],
+       [
+        35.6883821,
+        139.6957826
+       ],
+       [
+        35.6912666,
+        139.6957355
+       ],
+       [
+        35.6912066,
+        139.6902108
+       ]
+      ]
+     },
+     "rule": "ego reference point inside the polygon"
+    },
+    {
+     "id": "H-02",
+     "attribute": "road_location",
+     "taxonomy": "scenery/drivable_area/type",
+     "include": {
+      "lanelet_tag_location": [
+       "urban"
+      ]
+     },
+     "exclude": {
+      "lanelet_tag_location": [
+       "private"
+      ]
+     }
+    },
+    {
+     "id": "H-03",
+     "attribute": "speed_limit",
+     "taxonomy": "scenery/drivable_area/speed_limit",
+     "unit": "km/h",
+     "include": {
+      "max": 50
+     },
+     "exclude": {
+      "above": 50
+     },
+     "source": "lanelet tag speed_limit"
+    },
+    {
+     "id": "H-04",
+     "attribute": "lanelet_subtype",
+     "taxonomy": "scenery/drivable_area/lane_type",
+     "include": {
+      "lanelet_tag_subtype": [
+       "road"
+      ]
+     },
+     "exclude": {
+      "lanelet_tag_subtype": [
+       "road_shoulder",
+       "walkway"
+      ]
+     }
+    }
+   ],
+   "permitted_scenery_elements": [
+    "signalised intersections",
+    "crosswalks",
+    "turns at intersections",
+    "multi-lane one-way roads"
+   ]
+  },
+  "dynamic_conditions": {
+   "description": "Conditions that change during operation and are not in the map. The inside of the ODD is deliberately narrow.",
+   "environment": [
+    {
+     "id": "E-01",
+     "attribute": "time_of_day",
+     "taxonomy": "environmental_conditions/illumination/day_night",
+     "unit": "deg",
+     "metric": "sun elevation above the horizon",
+     "include": {
+      "min": 15
+     },
+     "exclude": [
+      "twilight",
+      "night"
+     ]
+    },
+    {
+     "id": "E-02",
+     "attribute": "sun_glare",
+     "taxonomy": "environmental_conditions/illumination/sun_position",
+     "metric": "sun elevation and angular distance between sun azimuth and ego heading",
+     "exclude": {
+      "sun_elevation_deg_below": 25,
+      "azimuth_offset_deg_below": 20
+     }
+    },
+    {
+     "id": "E-03",
+     "attribute": "rain",
+     "taxonomy": "environmental_conditions/particulate/precipitation",
+     "unit": "mm/h",
+     "metric": "rainfall intensity at the road surface",
+     "include": {
+      "min": 0,
+      "max": 2.5
+     },
+     "exclude": {
+      "above": 2.5
+     }
+    },
+    {
+     "id": "E-04",
+     "attribute": "other_precipitation",
+     "taxonomy": "environmental_conditions/particulate/precipitation",
+     "exclude": [
+      "snow",
+      "hail",
+      "sleet"
+     ]
+    },
+    {
+     "id": "E-05",
+     "attribute": "visibility",
+     "taxonomy": "environmental_conditions/particulate/visibility",
+     "unit": "m",
+     "metric": "meteorological visibility range",
+     "include": {
+      "min": 200
+     },
+     "exclude": {
+      "below": 200,
+      "conditions": [
+       "fog",
+       "dense_smoke"
+      ]
+     }
+    },
+    {
+     "id": "E-06",
+     "attribute": "road_surface_condition",
+     "taxonomy": "scenery/drivable_area/surface_condition",
+     "include": [
+      "dry",
+      "damp"
+     ],
+     "exclude": [
+      "standing_water",
+      "ice",
+      "snow"
+     ]
+    }
+   ],
+   "traffic": [
+    {
+     "id": "T-01",
+     "attribute": "pedestrians_present",
+     "taxonomy": "dynamic_elements/traffic/vulnerable_road_users",
+     "zone": "pedestrian_zone",
+     "unit": "count",
+     "include": {
+      "min": 0,
+      "max": 3
+     },
+     "exclude": {
+      "above": 3
+     }
+    },
+    {
+     "id": "T-02",
+     "attribute": "pedestrians_on_carriageway",
+     "taxonomy": "dynamic_elements/traffic/vulnerable_road_users",
+     "zone": "pedestrian_zone",
+     "metric": "pedestrians on a road lanelet outside a crosswalk",
+     "include": {
+      "max": 0
+     },
+     "exclude": {
+      "above": 0
+     }
+    },
+    {
+     "id": "T-03",
+     "attribute": "cyclists_present",
+     "taxonomy": "dynamic_elements/traffic/vulnerable_road_users",
+     "zone": "traffic_zone",
+     "unit": "count",
+     "include": {
+      "max": 0
+     },
+     "exclude": {
+      "above": 0
+     }
+    },
+    {
+     "id": "T-04",
+     "attribute": "other_micromobility",
+     "taxonomy": "dynamic_elements/traffic/vulnerable_road_users",
+     "zone": "traffic_zone",
+     "metric": "e-scooters, wheelchairs, skateboards",
+     "include": {
+      "max": 0
+     }
+    },
+    {
+     "id": "T-05",
+     "attribute": "vehicle_density",
+     "taxonomy": "dynamic_elements/traffic/density",
+     "zone": "traffic_zone",
+     "unit": "count",
+     "metric": "vehicles other than ego",
+     "include": {
+      "min": 0,
+      "max": 6
+     },
+     "exclude": {
+      "above": 6
+     }
+    },
+    {
+     "id": "T-06",
+     "attribute": "emergency_vehicles",
+     "taxonomy": "dynamic_elements/traffic/special_vehicles",
+     "zone": "traffic_zone",
+     "exclude": [
+      "emergency vehicle with active lights or siren"
+     ]
+    },
+    {
+     "id": "T-07",
+     "attribute": "roadworks",
+     "taxonomy": "scenery/temporary_modifications",
+     "zone": "route_zone",
+     "exclude": [
+      "construction zone",
+      "lane closure",
+      "temporary signs"
+     ]
+    },
+    {
+     "id": "T-08",
+     "attribute": "obstacles_on_carriageway",
+     "taxonomy": "scenery/drivable_area/objects",
+     "zone": "route_zone",
+     "exclude": [
+      "debris",
+      "stopped object not belonging to traffic"
+     ]
+    },
+    {
+     "id": "T-09",
+     "attribute": "traffic_signal_operation",
+     "taxonomy": "scenery/traffic_infrastructure/traffic_lights",
+     "include": [
+      "operational"
+     ],
+     "exclude": [
+      "dark",
+      "flashing_all_directions",
+      "conflicting_signals"
+     ]
+    }
+   ],
+   "ego_and_system": [
+    {
+     "id": "S-01",
+     "attribute": "ego_speed",
+     "taxonomy": "vehicle/dynamics",
+     "unit": "km/h",
+     "include": {
+      "max": 50
+     }
+    },
+    {
+     "id": "S-02",
+     "attribute": "camera_occlusion",
+     "taxonomy": "vehicle/sensor_state",
+     "unit": "fraction of image area",
+     "metric": "image area blocked by dirt, droplets or glare",
+     "include": {
+      "max": 0.1
+     }
+    }
+   ]
+  }
+ }
+}

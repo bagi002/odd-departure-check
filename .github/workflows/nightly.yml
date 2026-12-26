@@ -1,0 +1,32 @@
+# Every night at 03:00: all stages on dev, then documentation, traceability and publishing.
+# The documentation is published even if a test fails, so the status page shows the failure.
+name: Nightly
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+      timezone: Europe/Belgrade
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    name: Gate
+    uses: ./.github/workflows/quality-gate.yml
+    with:
+      ref: dev
+
+  publish:
+    name: Publish dev
+    needs: gate
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/publish-docs.yml
+    with:
+      ref: dev
+      channel: dev

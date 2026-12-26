@@ -1,0 +1,71 @@
+# The five stages every pipeline shares: build, static, unit, integration, QA.
+# Called by pr.yml, nightly.yml and release.yml. The work is in infrastructure/ci.
+name: Quality gate
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit or branch to check
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: 1 Build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: ./.github/actions/setup
+        with:
+          graphviz: "true"
+      - run: infrastructure/ci/build.sh
+      # Keeps file modes and links, which plain artifacts lose.
+      - name: Pack the ROS 2 workspace
+        run: if [ -d build/ros ]; then tar -czf workspace.tar.gz build/ros; fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: workspace
+          path: workspace.tar.gz
+          if-no-files-found: ignore
+          retention-days: 1
+
+  static:
+    name: 2 Static checks
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: ./.github/actions/setup
+      - run: infrastructure/ci/static.sh
+
+  unit:
+    name: 3 Unit tests
+    needs: static
+    uses: ./.github/workflows/test-stage.yml
+    with:
+      ref: ${{ inputs.ref }}
+      level: unit
+
+  integration:
+    name: 4 Integration tests
+    needs: unit
+    uses: ./.github/workflows/test-stage.yml
+    with:
+      ref: ${{ inputs.ref }}
+      level: integration
+
+  qa:
+    name: 5 QA tests
+    needs: integration
+    uses: ./.github/workflows/test-stage.yml
+    with:
+      ref: ${{ inputs.ref }}
+      level: qa

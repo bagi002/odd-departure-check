@@ -1,0 +1,63 @@
+# Builds the documentation of one channel, computes traceability and publishes both
+# with the status page to GitHub Pages. Called by nightly.yml and release.yml.
+name: Publish documentation
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit, branch or tag to document
+        type: string
+        required: true
+      channel:
+        description: dev or main
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Documentation and traceability
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    # Nightly and release write the same branch, so they take turns.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+        with:
+          graphviz: "true"
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: junit-*
+          path: build/junit
+      - name: Build the documentation
+        env:
+          DOCS_CHANNEL: ${{ inputs.channel }}
+        run: infrastructure/ci/docs.sh
+      - name: Compute traceability
+        run: infrastructure/ci/traceability.sh ${{ inputs.channel }}
+      - name: Update the gh-pages branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          infrastructure/ci/publish_pages.sh ${{ inputs.channel }}
+          rm build/pages/.git
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/pages
+      - uses: actions/deploy-pages@v5
+        id: deploy

@@ -1,0 +1,39 @@
+# One test stage of the quality gate. Keeps the results as artifact junit-<level>.
+name: Test stage
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        required: true
+      level:
+        description: unit, integration or qa
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Run
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: workspace
+          merge-multiple: true
+      - name: Unpack the ROS 2 workspace
+        run: if [ -f workspace.tar.gz ]; then tar -xzf workspace.tar.gz; fi
+      - run: infrastructure/ci/run_tests.sh ${{ inputs.level }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: junit-${{ inputs.level }}
+          path: build/junit
+          if-no-files-found: ignore

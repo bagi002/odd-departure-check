@@ -1,0 +1,191 @@
+# Data model of the project: need types, fields and links.
+# Read by Sphinx-Needs (conf.py) and by the ubCode extension in VS Code.
+#
+#   brief / uc  <--derives--  req  <--satisfies--  arch
+#                             req  --refines-->  req (parent)
+#                             req, arch  <--verifies--  tc
+#                             req, arch  <--decides--  adr
+
+"$schema" = "https://ubcode.useblocks.com/ubproject.schema.json"
+
+[needs]
+build_json = true
+id_required = true
+id_regex = "^[A-Z]+(-[A-Z]+)?-[0-9]{2,3}$"
+flow_engine = "graphviz"
+default_layout = "card"
+schema_definitions_from_json = "needs_rules.json"
+role_need_template = "{{ id }}: {{ title }}"
+
+[needs.graphviz_styles.default.graph]
+fontname = "Helvetica"
+[needs.graphviz_styles.default.node]
+fontname = "Helvetica"
+fontsize = "11"
+[needs.graphviz_styles.default.edge]
+fontname = "Helvetica"
+fontsize = "10"
+
+[needs.card_layouts.card.meta]
+exclude = ["layout", "style"]
+
+# --- Fields ---------------------------------------------------------------
+
+[needs.fields.priority]
+description = "must = the project is incomplete without it, should = expected, could = bonus"
+nullable = true
+schema = { type = "string", enum = ["must", "should", "could"] }
+
+[needs.fields.verification]
+description = "How the requirement is verified"
+nullable = true
+schema = { type = "string", enum = ["test", "measurement", "inspection"] }
+
+[needs.fields.acceptance]
+description = "Measurable criterion that decides pass or fail"
+nullable = true
+schema = { type = "string", minLength = 10 }
+
+[needs.fields.source]
+description = "Where the requirement comes from: brief item, ODD attribute, paper, measurement"
+nullable = true
+schema = { type = "string", minLength = 3 }
+
+[needs.fields.justification]
+description = "Why the numbers in the requirement are what they are"
+nullable = true
+schema = { type = "string", minLength = 10 }
+
+[needs.fields.actor]
+description = "Who starts or benefits from the use case"
+nullable = true
+schema = { type = "string", minLength = 3 }
+
+[needs.fields.execution]
+description = "ci = run by the pipelines, evidence = run elsewhere, JUnit file committed in docs/tests/evidence"
+nullable = true
+schema = { type = "string", enum = ["ci", "evidence"] }
+
+[needs.fields.metrics]
+description = "What the test measures"
+nullable = true
+schema = { type = "string", minLength = 3 }
+
+[needs.fields.pass_criterion]
+description = "Threshold that decides pass or fail"
+nullable = true
+schema = { type = "string", minLength = 10 }
+
+# --- Links ----------------------------------------------------------------
+
+[needs.links.derives]
+description = "The requirement comes from this brief item or use case"
+outgoing = "derives from"
+incoming = "is covered by"
+color = "#7a7f87"
+
+[needs.links.refines]
+description = "The requirement is one part of this larger requirement"
+outgoing = "refines"
+incoming = "is refined by"
+color = "#6a4ce2"
+
+[needs.links.satisfies]
+description = "The architecture element realises this requirement"
+outgoing = "satisfies"
+incoming = "is satisfied by"
+color = "#257de0"
+
+[needs.links.verifies]
+description = "The test case checks this requirement or architecture element"
+outgoing = "verifies"
+incoming = "is verified by"
+color = "#008a17"
+
+[needs.links.decides]
+description = "The decision shapes this requirement or architecture element"
+outgoing = "decides on"
+incoming = "is decided by"
+color = "#c2570c"
+
+# --- Types ----------------------------------------------------------------
+
+[needs.types.brief]
+title = "Brief item"
+prefix = "PB-"
+color = "#e6e8eb"
+style = "rectangle"
+id_regex = "^PB-(GOAL|RQ|OWN|GRD|IMP|TST|MET|EXP)-[0-9]{2}$"
+
+[needs.types.uc]
+title = "Use case"
+prefix = "UC-"
+color = "#d9f2ec"
+style = "rectangle"
+id_regex = "^UC-[A-Z]{3}-[0-9]{3}$"
+[needs.types.uc.fields.actor]
+nullable = false
+
+[needs.types.req]
+title = "Requirement"
+prefix = "REQ-"
+color = "#cce3fd"
+style = "rectangle"
+id_regex = "^REQ-(FUN|PRF|INT|CFG|ROB|LOG|REP)-[0-9]{3}$"
+[needs.types.req.fields.status]
+schema = { enum = ["draft", "approved"] }
+default = "draft"
+[needs.types.req.fields.priority]
+nullable = false
+[needs.types.req.fields.verification]
+nullable = false
+[needs.types.req.fields.acceptance]
+nullable = false
+[needs.types.req.fields.source]
+nullable = false
+[needs.types.req.links.derives]
+target_types = ["brief", "uc"]
+[needs.types.req.links.refines]
+target_types = ["req"]
+
+[needs.types.arch]
+title = "Architecture element"
+prefix = "ARC-"
+color = "#e3dcfb"
+style = "rectangle"
+id_regex = "^ARC-(BLK|INT|RUN|DEP|CON)-[0-9]{3}$"
+[needs.types.arch.fields.status]
+schema = { enum = ["draft", "approved"] }
+default = "draft"
+[needs.types.arch.links.satisfies]
+target_types = ["req"]
+schema = { minItems = 1 }
+
+[needs.types.adr]
+title = "Architecture decision"
+prefix = "ADR-"
+color = "#fde3d3"
+style = "rectangle"
+id_regex = "^ADR-[0-9]{3}$"
+[needs.types.adr.fields.status]
+schema = { enum = ["proposed", "accepted", "superseded"] }
+default = "proposed"
+[needs.types.adr.links.decides]
+target_types = ["req", "arch"]
+
+[needs.types.tc]
+title = "Test case"
+prefix = "TC-"
+color = "#d3f0d8"
+style = "rectangle"
+id_regex = "^TC-(UNIT|INT|QA)-[0-9]{3}$"
+[needs.types.tc.fields.status]
+schema = { enum = ["draft", "approved"] }
+default = "draft"
+[needs.types.tc.fields.execution]
+nullable = false
+[needs.types.tc.fields.pass_criterion]
+nullable = false
+[needs.types.tc.links.verifies]
+target_types = ["req", "arch"]
+schema = { minItems = 1 }

@@ -1,0 +1,98 @@
+{
+ "frame": "map frame of the provided Lanelet2 map (MGRS grid 54SUE; coordinates equal the local_x/local_y tags of the map nodes, in metres)",
+ "geofence": {
+  "type": "polygon",
+  "vertices_local_xy": [
+   [
+    81490,
+    50170
+   ],
+   [
+    81990,
+    50170
+   ],
+   [
+    81990,
+    50490
+   ],
+   [
+    81490,
+    50490
+   ]
+  ],
+  "vertices_lat_lon": [
+   [
+    35.6883221,
+    139.6902579
+   ],
+   [
+    35.6883821,
+    139.6957826
+   ],
+   [
+    35.6912666,
+    139.6957355
+   ],
+   [
+    35.6912066,
+    139.6902108
+   ]
+  ],
+  "size_m": [
+   500,
+   320
+  ]
+ },
+ "routes": {
+  "route_A": {
+   "lanelet_ids": [
+    "218",
+    "404",
+    "194",
+    "3002205",
+    "3002206",
+    "3002208",
+    "3002207",
+    "3002156",
+    "3002162",
+    "3002161"
+   ],
+   "start_pose": {
+    "x": 81511.04,
+    "y": 50191.4,
+    "yaw_rad": 0.1829
+   },
+   "goal_pose": {
+    "x": 81912.64,
+    "y": 50262.67,
+    "yaw_rad": 0.1872
+   },
+   "length_m": 408.2,
+   "traffic_lights_on_route": 2
+  },
+  "route_B": {
+   "lanelet_ids": [
+    "3002008",
+    "3002014",
+    "3002010",
+    "3002016",
+    "3002012",
+    "346",
+    "143",
+    "148"
+   ],
+   "start_pose": {
+    "x": 81886.03,
+    "y": 50447.67,
+    "yaw_rad": -2.9533
+   },
+   "goal_pose": {
+    "x": 81506.87,
+    "y": 50543.7,
+    "yaw_rad": 1.7418
+   },
+   "length_m": 512.7,
+   "traffic_lights_on_route": 3
+  }
+ }
+}

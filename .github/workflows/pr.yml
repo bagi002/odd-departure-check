@@ -1,0 +1,47 @@
+# Runs on every pull request. "PR gate" is the check that branch protection requires.
+name: Pull request
+
+on:
+  pull_request:
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  target:
+    name: Target is dev
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Only dev accepts pull requests, main is written by the release pipeline
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          if [ "$BASE" != dev ]; then
+            echo "::error::This pull request targets '$BASE'. Change the base branch to 'dev'."
+            exit 1
+          fi
+
+  gate:
+    name: Gate
+    needs: target
+    uses: ./.github/workflows/quality-gate.yml
+    with:
+      ref: ${{ github.sha }}
+
+  result:
+    name: PR gate
+    if: always()
+    needs: [target, gate]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: All stages passed
+        env:
+          TARGET: ${{ needs.target.result }}
+          GATE: ${{ needs.gate.result }}
+        run: |
+          echo "target: $TARGET, stages: $GATE"
+          [ "$TARGET" = success ] && [ "$GATE" = success ]

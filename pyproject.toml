@@ -1,0 +1,8 @@
+# Tool settings only. ROS 2 packages under src/ carry their own setup files.
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["build"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]

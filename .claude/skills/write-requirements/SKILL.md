@@ -18,25 +18,78 @@ Read that file first. This skill adds the procedure.
 
 ## A. First specification, from the four views
 
-Work in this order and stop where it says so.
+The result is one pull request with the requirements, and one comment on it with every
+disagreement between the views. The team decides there. Do not stop to ask on the way, except in
+step 1.
 
-1. **Check the views.** If one is not written yet, say so and ask whether to go on without it.
-2. **Merge them in a table**, one row for each theme:
+1. **Check the views.** If one is not written yet, say whose, and ask whether to go on without it.
+2. **Compare them**, theme by theme, across the text and the use cases of all four. Sort each theme:
 
-   | Theme | Brief items | Use cases | Agreement | Proposal |
-   |---|---|---|---|---|
+   | What you find | What it is | What you do |
+   |---|---|---|
+   | Several say the same, maybe in other words | Agreement | One requirement that derives from all their use cases |
+   | Each adds something the others leave out | They complete each other | Combine it, split if needed |
+   | Only one or some mention it | **Fine, not a disagreement** | Write it like any other |
+   | Two statements cannot both be true, or cannot both be built | **Disagreement** | Step 4 |
+   | A view contradicts the brief or the ODD | The assignment wins | Follow the assignment, and report it in the comment |
 
-   *Agreement* is one of: all agree, only some mention it, contradiction. A brief item that no
-   use case touches gets a row too.
-3. **List the decisions the team has to make:** contradictions, missing numbers, themes only one
-   person sees. Quote both sides of a contradiction with their IDs. Do not decide it yourself.
-4. **STOP.** Show the table and the decisions, and wait for answers.
-5. **Write the requirements**, one category page at a time, with `:status: draft`.
-6. **Split** what holds more than one statement (see below).
-7. **Check coverage** with `make status`, and list every brief item and use case that is still
-   open with a reason.
+   Test for a disagreement: can one monitor satisfy both? If yes, it is none. Different numbers for
+   the same thing, different behaviour in the same situation, and "in scope" against "out of scope"
+   are disagreements.
+3. **Write the requirements**, one category page at a time, with `:status: draft`. Each one derives
+   from the use cases and brief items it comes from. A brief item that no view mentions still needs
+   a requirement. Aim for 15 to 30, parts not counted.
+4. **Never pick a side.** Write what is undisputed, and put `TBD` where the views differ. If they
+   disagree on whether something should exist at all, leave it out. Both cases go into the comment.
+5. **Split** what holds more than one statement (see below).
+6. **Check coverage** with `make status`. Every brief item and use case is covered, or listed in the
+   description with the reason.
+7. **Open the pull request** to `dev` with the `write-issue-and-pr` skill. The description says what
+   was written and what is not covered.
+8. **Add the comment** with the disagreements, using the form below:
+   `gh pr comment <number> --body-file disagreements.md`
 
-Aim for 15 to 30 requirements, parts not counted.
+When the team has answered, work the decisions into the requirements on the same branch, remove the
+`TBD`, and answer the comment with what changed. Somebody else approves and merges.
+
+### The comment
+
+```markdown
+## Disagreements between our views
+
+Compared: Blagoje, Luka, Marijana, Petar. Found: 2. Please answer below each number.
+
+### 1. What the monitor reports when localization is lost
+
+- **@<login of A>** (UC-…-003): "<short quote>"
+- **@<login of B>** (UC-…-002): "<short quote>"
+
+**The conflict:** A wants …, B wants …. One monitor cannot do both, because ….
+**Waiting for it:** REQ-ROB-002 (`TBD`)
+**To decide:** <one question that can be answered in a sentence>
+
+### 2. …
+
+## Against the assignment
+
+- **@<login>** (UC-…-004) wants …. PB-GRD-03 rules it out, so it is not in the requirements.
+```
+
+- Name who disagrees **with whom** and **about what**, for every point. If three say one thing and
+  one says another, name all four on their sides.
+- Quote with the use case ID, or with the section if there is no use case. Do not paraphrase a
+  position into something weaker or stronger.
+- You may add a suggestion with its reason, marked as **Suggestion**. The requirement stays `TBD`.
+- Most important first: what blocks the most requirements.
+- Without a disagreement, still write the comment: what was compared, and that none was found.
+- Leave out the section *Against the assignment* if it is empty.
+
+| View | Use cases | GitHub login |
+|---|---|---|
+| Blagoje | `UC-BLA` | `bagi002` |
+| Luka | `UC-LUK` | `r4d0v1c` |
+| Marijana | `UC-MAR` | `marijanac14` |
+| Petar | `UC-PET` | `resetarp` |
 
 ## B. One requirement
 
@@ -85,7 +138,7 @@ Other relations between requirements go into the text with the ID, such as "in t
 ## Numbers
 
 A number without a reason is not accepted. If you do not have a source, write the requirement
-with the open number marked, and list it for the team:
+with the open number marked, and list it in the pull request:
 
 ```rst
    :acceptance: The median lead time is at least TBD seconds.
@@ -104,4 +157,6 @@ Never fill in a plausible value. `TBD` keeps the requirement in `draft`.
 - [ ] No requirement changes the ODD, controls the vehicle or uses information a real vehicle does
       not have
 - [ ] `make docs` passes
-- [ ] You listed: open decisions, every `TBD`, and what is not covered
+- [ ] Every `TBD` and everything that is not covered is listed in the pull request
+- [ ] After a comparison of the views: the comment names who disagrees with whom and about what, and
+      nobody is listed for only leaving something out

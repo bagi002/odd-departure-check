@@ -1,0 +1,320 @@
+{
+ "channel": "dev",
+ "version": "0.0.0",
+ "commit": "1f1d101388cae7e9331833fdffe27bcfec980b9c",
+ "generated": "2026-12-26 21:45 UTC",
+ "metrics": {
+  "brief_covered": [
+   0,
+   33
+  ],
+  "uc_covered": [
+   0,
+   0
+  ],
+  "req_arch": [
+   0,
+   0
+  ],
+  "req_test": [
+   0,
+   0
+  ],
+  "req_pass": [
+   0,
+   0
+  ],
+  "arch_test": [
+   0,
+   0
+  ],
+  "arch_pass": [
+   0,
+   0
+  ],
+  "tc_pass": [
+   0,
+   0
+  ],
+  "tc_fail": [
+   0,
+   0
+  ],
+  "tc_not_run": [
+   0,
+   0
+  ]
+ },
+ "items": {
+  "req": [],
+  "arch": [],
+  "tc": [],
+  "origin": [
+   {
+    "id": "PB-EXP-01",
+    "title": "Reusable monitor",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-EXP-01",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-EXP-02",
+    "title": "Quantitative comparison",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-EXP-02",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-EXP-03",
+    "title": "Reproducible scenarios",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-EXP-03",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-EXP-04",
+    "title": "Answer to the research question",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-EXP-04",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-GOAL-01",
+    "title": "Decide and predict",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-GOAL-01",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-GRD-01",
+    "title": "The ODD is an input",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-GRD-01",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-GRD-02",
+    "title": "Only on-board information",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-GRD-02",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-GRD-03",
+    "title": "Supervise, do not control",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-GRD-03",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-GRD-04",
+    "title": "Four answers",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-GRD-04",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-GRD-05",
+    "title": "Documented signal",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-GRD-05",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-IMP-01",
+    "title": "ODD mapping",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-IMP-01",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-IMP-02",
+    "title": "Estimators",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-IMP-02",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-IMP-03",
+    "title": "Monitor design",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-IMP-03",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-IMP-04",
+    "title": "Probability of departure",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-IMP-04",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-IMP-05",
+    "title": "Fixed-limit baseline",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-IMP-05",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-IMP-06",
+    "title": "Fault injection",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-IMP-06",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-IMP-07",
+    "title": "ROS 2 integration",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-IMP-07",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-MET-01",
+    "title": "Detection rate",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-MET-01",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-MET-02",
+    "title": "Warning lead time",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-MET-02",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-MET-03",
+    "title": "False alarms against missed departures",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-MET-03",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-MET-04",
+    "title": "Calibration",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-MET-04",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-MET-05",
+    "title": "Quality of the estimated attributes",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-MET-05",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-MET-06",
+    "title": "Share of undetermined time",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-MET-06",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-MET-07",
+    "title": "State changes per kilometre",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-MET-07",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-MET-08",
+    "title": "Robustness",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-MET-08",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-MET-09",
+    "title": "Computation cost",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-MET-09",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-OWN-01",
+    "title": "Reference labels",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-OWN-01",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-OWN-02",
+    "title": "Condition data",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-OWN-02",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-RQ-01",
+    "title": "Research question",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-RQ-01",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-TST-01",
+    "title": "Scenarios with a known departure",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-TST-01",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-TST-02",
+    "title": "Gradual and sudden departures",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-TST-02",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-TST-03",
+    "title": "Near misses and no departure",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-TST-03",
+    "type": "brief",
+    "requirements": []
+   },
+   {
+    "id": "PB-TST-04",
+    "title": "Faults and repeated runs",
+    "status": "",
+    "url": "docs/process/project_brief.html#PB-TST-04",
+    "type": "brief",
+    "requirements": []
+   }
+  ]
+ },
+ "problems": []
+}

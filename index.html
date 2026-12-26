@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ODD Departure Check: project status</title>
+<link rel="icon" href="dev/_static/logo.svg">
+<style>
+:root{color-scheme:light;--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--line:#e7e7e7;
+--accent:#1757ac;--fill:#257de0;--track:#cce3fd;--good:#0aac23;--bad:#dc3c3d;--open:#8a8a8a}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;
+--ink2:#9c9c9c;--line:#303030;--accent:#84b9f3;--fill:#338ced;--track:#0e3d7e;--open:#8a8a8a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:32px 20px 64px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+header img{width:48px;height:48px}
+h1{font-size:26px;line-height:1.2;margin:0}
+header p{margin:2px 0 0;color:var(--ink2)}
+h2{font-size:18px;margin:40px 0 10px}
+a{color:var(--accent)}
+.channels{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.channel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.channel h2{margin:0}
+.channel p{margin:2px 0 12px;color:var(--ink2)}
+.channel dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0 0 14px}
+.channel dt{color:var(--ink2)}
+.channel dd{margin:0;overflow-wrap:anywhere}
+.open{display:inline-block;padding:7px 14px;border-radius:6px;background:var(--accent);color:var(--surface);
+text-decoration:none;font-weight:600}
+.open:hover{text-decoration:underline}
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px 14px;text-align:left;vertical-align:middle;border-top:1px solid var(--line)}
+thead tr:first-child th{border-top:0}
+thead th{color:var(--ink2);font-weight:600;font-size:13px}
+th[scope=row]{font-weight:400}
+.group{border-left:1px solid var(--line)}
+.id{white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cov{display:grid;grid-template-columns:minmax(80px,1fr) 7.5em;gap:12px;align-items:center;min-width:200px}
+.meter{height:8px;border-radius:4px;background:var(--track);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:4px;background:var(--fill)}
+.state{white-space:nowrap}
+.state b{display:inline-block;width:1.2em;font-weight:700}
+.good b{color:var(--good)}.bad b{color:var(--bad)}.open-state b{color:var(--open)}
+.muted{color:var(--ink2)}
+.note{display:block;color:var(--ink2);font-size:13px}
+.empty{padding:16px 20px;margin:0;color:var(--ink2)}
+</style>
+</head>
+<body>
+<main>
+<header><img src="dev/_static/logo.svg" alt=""><div><h1>ODD Departure Check</h1>
+<p>Documentation, coverage and test results. <a href="https://github.com/bagi002/odd-departure-check">Repository</a></p></div></header>
+<div class="channels"><section class="channel"><h2>Development</h2><p>Built every night from the dev branch</p><dl><dt>Version</dt><dd>0.0.0</dd><dt>Commit</dt><dd><a href="https://github.com/bagi002/odd-departure-check/commit/1f1d101388cae7e9331833fdffe27bcfec980b9c">1f1d101</a></dd><dt>Built</dt><dd>2026-12-26 21:45 UTC</dd></dl><a class="open" href="dev/index.html">Open dev documentation</a></section><section class="channel"><h2>Release</h2><p>Built when a version is released</p><p class="muted">Nothing published yet.</p></section></div>
+<h2>Coverage</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Metric</th><th scope="col" class="group">dev</th><th scope="col" class="group">main</th></tr></thead><tbody><tr><th scope="row">Brief items covered by a requirement</th><td class="group"><div class="cov"><div class="meter"><i style="width:0%"></i></div><span class="n">0 / 33 (0 %)</span></div></td><td class="group muted">Not published</td></tr><tr><th scope="row">Use cases covered by a requirement</th><td class="group muted">No items yet</td><td class="group muted">Not published</td></tr><tr><th scope="row">Requirements covered by architecture</th><td class="group muted">No items yet</td><td class="group muted">Not published</td></tr><tr><th scope="row">Requirements covered by a test case</th><td class="group muted">No items yet</td><td class="group muted">Not published</td></tr><tr><th scope="row">Requirements with all tests passing</th><td class="group muted">No items yet</td><td class="group muted">Not published</td></tr><tr><th scope="row">Architecture elements covered by a test case</th><td class="group muted">No items yet</td><td class="group muted">Not published</td></tr><tr><th scope="row">Architecture elements with all tests passing</th><td class="group muted">No items yet</td><td class="group muted">Not published</td></tr><tr><th scope="row">Test cases passing</th><td class="group muted">No items yet</td><td class="group muted">Not published</td></tr></tbody></table></div>
+<h2>Requirements</h2>
+<div class="scroll"><p class="empty">None written yet.</p></div>
+<h2>Architecture</h2>
+<div class="scroll"><p class="empty">None written yet.</p></div>
+<h2>Test cases</h2>
+<div class="scroll"><p class="empty">None written yet.</p></div>
+
+</main>
+</body>
+</html>

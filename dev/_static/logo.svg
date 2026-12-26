@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ODD Departure Check">
+  <rect x="7" y="13" width="38" height="38" rx="7" fill="#338ced" fill-opacity=".14" stroke="#338ced" stroke-width="3.5" stroke-dasharray="7 4.5"/>
+  <path d="M15 43c9 0 9-13 18-13h20" fill="none" stroke="#f47230" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M48 22l9 8-9 8" fill="none" stroke="#f47230" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="15" cy="43" r="4.5" fill="#338ced"/>
+</svg>

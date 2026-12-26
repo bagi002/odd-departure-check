@@ -77,6 +77,8 @@ is generated:
 - Everything in the repository is in English, in plain and short sentences.
 - Propose a plan first when the task changes requirements, architecture or several files, and
   wait for approval. Architectural decisions belong to the team.
+- If something important is missing or ambiguous, ask, one question at a time. If you are not
+  sure, say so.
 - Mark what you assume. Verify topic names, message types and versions against the installed
   Autoware or its documentation, or write that they are unverified.
 - Never invent numbers, measurements, results or references. A number needs a source.

@@ -30,5 +30,6 @@ All of them are reported. The brief names them, the exact definitions are ours.
 .. needtable::
    :filter: type == "brief" and id.startswith("PB-MET")
    :columns: id, title, content as "What the brief asks for", derives_back as "Requirements"
+   :colwidths: 14, 24, 42, 20
    :style: table
    :filter_warning: None written yet.

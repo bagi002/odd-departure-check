@@ -21,8 +21,8 @@ changed** (:need:`PB-GRD-01`). The static checks compare them with ``SHA256SUMS`
    * - ``odd_region_routes.png``
      - Overview picture.
 
-The lanelet data comes from the Nishi-Shinjuku Autoware map, licensed CC BY-NC 4.0, for
-coursework only.
+The lanelet data comes from the Nishi-Shinjuku Autoware map, licensed
+`CC BY-NC 4.0 <https://creativecommons.org/licenses/by-nc/4.0/>`__, and is used for coursework only.
 
 The conditions of the ODD
 -------------------------

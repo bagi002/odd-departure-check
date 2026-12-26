@@ -45,7 +45,7 @@ Stages and deliverables
    * - 3–6
      - Implementation
      - D3 Code, README, implementation notes
-     - ``src/``, ``README.md``
+     - ``src/``, ``README.md``, notes in ``src/README.md``
    * - 5–7
      - Testing in simulation
      - D4 Experiment Protocol, Test Plan and Test Report
@@ -57,6 +57,10 @@ Stages and deliverables
 
 Stages overlap, but the documents stay consistent: a change of the design changes the
 documents in the same pull request. What is handed in describes what was built.
+
+Typical lengths: D1 8 to 12 pages, D2 6 to 10, implementation notes 1 to 3, D5 20 to 30. The
+notes say what was built compared with the plan, what deviates from D1 and D2 and why, and what
+is open. The defense is usually 15 minutes with 10 to 15 slides, and 10 minutes of questions.
 
 The version handed in at a milestone must stay available. Make a release for each
 milestone, its tag is that version.

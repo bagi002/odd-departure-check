@@ -9,13 +9,31 @@
 4. **Pull request to `dev`**, with `Closes #12`.
 5. **Pipeline and review.** The check *PR gate* must pass and one teammate must approve. A new
    push needs a new approval.
-6. **Squash and merge.** The branch is deleted and the issue is closed.
+6. **Squash and merge.** The issue is closed and GitHub deletes the branch.
+7. **Delete your local copy** of the branch. See [below](#finished-branches).
 
 Nobody pushes to `dev` or `main` directly, and nobody opens a pull request to `main`. The
 release pipeline is the only way from `dev` to `main`.
 
 Merge within a day or two. Small pull requests get better reviews. To catch up with `dev`, run
 `git fetch origin && git merge origin/dev`.
+
+## Finished branches
+
+A branch lives as long as its pull request. After the merge nobody needs it: GitHub deletes it by
+itself, and you delete the copy on your computer:
+
+```bash
+git switch dev && git pull --prune
+git branch -D docs/short-name
+```
+
+`-D` is needed because we squash: Git does not see that the branch was merged. So check first that
+the pull request really is merged.
+
+- Do not continue on a merged branch. Start a new one from `dev`.
+- If a pull request is closed without a merge, its author deletes the branch.
+- `main`, `dev` and `gh-pages` (the published documentation) always stay.
 
 ## Commit messages
 

@@ -3,7 +3,8 @@ Four views of the project
 
 Before we write requirements, each of us writes down how they see the project and which use
 cases they expect. The views are written independently: where they agree we have the core of
-the project, and where they differ we have something to discuss.
+the project, and they may complete each other: not everybody has to mention everything. Only
+where two views contradict do we have something to decide.
 
 .. toctree::
    :maxdepth: 1

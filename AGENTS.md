@@ -76,7 +76,8 @@ is generated:
 
 - Everything in the repository is in English, in plain and short sentences.
 - Propose a plan first when the task changes requirements, architecture or several files, and
-  wait for approval. Architectural decisions belong to the team.
+  wait for approval. Architectural decisions belong to the team. Exception: writing requirements
+  from the four views goes straight to a pull request, which is where the team decides.
 - If something important is missing or ambiguous, ask, one question at a time. If you are not
   sure, say so.
 - Mark what you assume. Verify topic names, message types and versions against the installed
@@ -85,6 +86,8 @@ is generated:
 - Do not approve on behalf of the team: new requirements and architecture start as `draft`.
 - Work on a branch from `dev`. Never push to `dev` or `main`, and never start a release unless
   asked.
+- Delete a local branch once its pull request is merged, and check the merge with `gh pr view`
+  first. Never delete a branch that is not merged without asking.
 - When a change makes a document untrue, fix the document in the same change.
 
 ## Commands

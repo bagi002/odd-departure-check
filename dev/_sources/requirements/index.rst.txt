@@ -19,9 +19,11 @@ From views to requirements
 --------------------------
 
 1. Each of us writes a view of the project with use cases: :doc:`visions/index`.
-2. We merge the four views, discuss what contradicts, and write requirements that link back to
-   the use cases and to the :doc:`brief </docs/process/project_brief>`.
-3. Large requirements are split into parts.
+2. The ``/write-requirements`` skill compares the four views and opens a pull request with the
+   requirements. They link back to the use cases and to the
+   :doc:`brief </docs/process/project_brief>`, and large ones are split into parts.
+3. A comment on that pull request lists where we disagree: who, with whom and about what. The
+   disputed part of a requirement stays ``TBD`` until we decide there.
 4. A review turns ``draft`` into ``approved``.
 
 The rules are in :doc:`/docs/process/writing_requirements`, and the ``/write-requirements``
